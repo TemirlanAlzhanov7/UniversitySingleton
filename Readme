@@ -1,17 +1,17 @@
 # University Management System
 
-Учебный проект по применению паттерна проектирования Singleton.
+Учебный проект с использованием паттерна проектирования Singleton.
 
 ## Материалы проекта
 
-### Программа
-Веб-система управления университетом находится в файлах репозитория.
+### 1. Программа
+Веб-система управления университетом находится в репозитории.
 
-### Презентация
-Файл: Presentation.pptx
+### 2. Презентация
+[University Management System using Singleton Pattern](University%20Management%20System%20using%20Singleton%20Pattern.pptx)
 
-### Исследовательская работа
-Файл: Research_Report.pdf
+### 3. Исследовательская работа
+[Отчет_патерны](Отчет_патерны.pdf)
 
 ## Автор
 Alzhanov Temirlan
