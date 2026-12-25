@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IITU University System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">U</div>
+            <div>
+                <h2>IITU</h2>
+                <small>University System</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">Dashboard</button>
+            <button class="nav-link" data-page="settings">University Settings</button>
+            <button class="nav-link" data-page="students">Students</button>
+            <button class="nav-link" data-page="grades">Gradebook</button>
+            <button class="nav-link" data-page="teachers">Teachers</button>
+            <button class="nav-link" data-page="singleton">Singleton Test</button>
+        </nav>
+
+        <div class="sidebar-bottom">IITU Management System · 2026</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>University Management System</p>
+            </div>
+            <span class="user-label">Administrator</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="welcome-card">
+                <span>UNIVERSITY MANAGEMENT SYSTEM</span>
+                <h2>Welcome to IITU</h2>
+                <p>Manage students, teachers and academic performance.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="dashboardStudents">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Teachers</span>
+                    <h2 id="dashboardTeachers">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Grades</span>
+                    <h2 id="dashboardGrades">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Average Grade</span>
+                    <h2 id="dashboardAverage">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>University Information</h3>
+                <div class="info-grid">
+                    <div><span>University</span><strong id="dashboardUniversity"></strong></div>
+                    <div><span>Academic Year</span><strong id="dashboardYear"></strong></div>
+                    <div><span>Faculty</span><strong id="dashboardFaculty"></strong></div>
+                    <div><span>Semester</span><strong id="dashboardSemester"></strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <div class="content-card">
+                <h2>University Settings</h2>
+                <p class="description">Edit university information.</p>
+
+                <form id="settingsForm">
+                    <label>University Name</label>
+                    <input id="universityName" required>
+
+                    <label>Academic Year</label>
+                    <input id="academicYear" required>
+
+                    <label>Faculty</label>
+                    <input id="faculty" required>
+
+                    <label>Semester</label>
+                    <select id="semester">
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                    </select>
+
+                    <button class="primary-btn" type="submit">Save Settings</button>
+                </form>
+                <p id="settingsMessage" class="success-message"></p>
+            </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="page" id="students">
+            <div class="content-card">
+                <h2>Student Module</h2>
+                <p class="description">Add new students to the university.</p>
+
+                <form id="studentForm" class="form-grid">
+                    <div>
+                        <label>Full Name</label>
+                        <input id="studentName" required placeholder="Student name">
+                    </div>
+                    <div>
+                        <label>Student Number</label>
+                        <input id="studentNumber" required placeholder="Student ID">
+                    </div>
+                    <div>
+                        <label>Email</label>
+                        <input id="studentEmail" type="email" required placeholder="Email address">
+                    </div>
+                    <div class="form-button">
+                        <button class="primary-btn" type="submit">Add Student</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Student List</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Student Number</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+                <p id="emptyStudents" class="empty-message">No students found.</p>
+            </div>
+        </section>
+
+        <!-- GRADEBOOK -->
+        <section class="page" id="grades">
+            <div class="content-card">
+                <h2>Gradebook</h2>
+                <p class="description">Manage student grades and academic performance.</p>
+
+                <div class="stats-grid grade-stats">
+                    <div class="stat-card">
+                        <span>Total Grades</span>
+                        <h2 id="totalGrades">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Average Grade</span>
+                        <h2 id="averageGrade">0</h2>
+                    </div>
+                </div>
+
+                <h3>Add New Grade</h3>
+                <form id="gradeForm" class="form-grid">
+                    <div>
+                        <label>Student</label>
+                        <select id="gradeStudent" required></select>
+                    </div>
+                    <div>
+                        <label>Subject</label>
+                        <input id="gradeSubject" required placeholder="Subject name">
+                    </div>
+                    <div>
+                        <label>Score (0-100)</label>
+                        <input id="gradeScore" type="number" min="0" max="100" required>
+                    </div>
+                    <div>
+                        <label>Date</label>
+                        <input id="gradeDate" type="date" required>
+                    </div>
+                    <div class="full-width">
+                        <label>Comment</label>
+                        <input id="gradeComment" placeholder="Optional comment">
+                    </div>
+                    <div class="form-button">
+                        <button class="primary-btn" type="submit">Save Grade</button>
+                    </div>
+                </form>
+                <p id="gradeMessage" class="success-message"></p>
+            </div>
+
+            <div class="content-card">
+                <h3>Grade List</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Comment</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="gradeTable"></tbody>
+                    </table>
+                </div>
+                <p id="emptyGrades" class="empty-message">No grades found.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Student Average Performance</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Total Grades</th>
+                            <th>Average Score</th>
+                        </tr>
+                        </thead>
+                        <tbody id="averageTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEACHERS -->
+        <section class="page" id="teachers">
+            <div class="content-card">
+                <h2>Teacher Module</h2>
+                <p class="description">University teaching staff.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Teacher Name</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                        </tr>
+                        </thead>
+                        <tbody id="teacherTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINGLETON -->
+        <section class="page" id="singleton">
+            <div class="content-card singleton-box">
+                <div class="singleton-icon">♾️</div>
+                <h2>Singleton Design Pattern</h2>
+                <p>Test whether two objects use the same instance.</p>
+                <button id="testSingleton" class="primary-btn">Test Singleton</button>
+                <h3 id="singletonResult">Waiting for test...</h3>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
